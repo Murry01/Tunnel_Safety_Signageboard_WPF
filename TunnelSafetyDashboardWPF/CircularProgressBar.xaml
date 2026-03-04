@@ -1,0 +1,27 @@
+﻿<UserControl x:Class="TunnelSafetyDashboardWPF.CircularProgressBar"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:TunnelSafetyDashboardWPF"
+             mc:Ignorable="d" 
+             d:DesignHeight="150" d:DesignWidth="150">
+    <Grid>
+
+        <!-- Background circle -->
+        <Ellipse Stroke="#DDD" StrokeThickness="20"/>
+        <!-- Foreground arc (you can change Stroke="White" to any color you like) -->
+        <Path x:Name="PART_Path"
+          Stroke="DarkBlue"      
+            StrokeThickness="20"
+          Data="{Binding ArcData, RelativeSource={RelativeSource AncestorType=UserControl}}"/>
+            <!-- Centered percentage text -->
+            <TextBlock Text="{Binding Value, RelativeSource={RelativeSource AncestorType=UserControl}, StringFormat={}{0}%}"
+               FontSize="36"
+               FontWeight="Bold"
+               Foreground="DarkBlue" 
+               HorizontalAlignment="Center"
+               VerticalAlignment="Center"/>
+
+    </Grid>
+</UserControl>

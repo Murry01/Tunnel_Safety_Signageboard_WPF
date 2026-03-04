@@ -1,0 +1,74 @@
+﻿<Window x:Class="TunnelSafetyDashboardWPF.WorkProgressWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="현재공정률"
+        Width="500" SizeToContent="Height" 
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        WindowStyle="SingleBorderWindow">
+
+    <Grid Margin="10">
+        <!-- Two columns: labels auto‐width, inputs fill remaining space -->
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <!-- 총연장 -->
+            <RowDefinition Height="Auto"/>            
+            <!-- 작업연장 -->
+            <RowDefinition Height="Auto"/>
+            <!-- 버튼 row -->
+        </Grid.RowDefinitions>
+
+        <!-- 총연장 -->
+        <Label Grid.Row="0"
+           Grid.Column="0"
+           Content="총연장:"
+           VerticalAlignment="Center"
+           Margin="0,0,5,5" FontSize="25"/>
+        <TextBox Grid.Row="0"
+             Grid.Column="1"
+             x:Name="txtTotalLength"
+             Height="50"
+             MinWidth="200" FontSize="30"/>
+
+        <!-- 작업연장 -->
+        <Label Grid.Row="1"
+           Grid.Column="0"
+           Content="작업연장:"
+           VerticalAlignment="Center"
+           Margin="0,10,5,5" FontSize="25"/>
+        <TextBox Grid.Row="1"
+             Grid.Column="1"
+             x:Name="txtWorkedLength"
+             Height="50" FontSize="30"/>
+
+        <!-- Buttons -->
+        <!-- "삭제" left-aligned under the TextBoxes -->
+        <Button Grid.Row="2"
+            Grid.Column="1"
+            x:Name="BtnClear"
+            Content="삭제"
+            Width="100"
+            Height="50"
+             FontSize="25"
+            Margin="0,10,5,0"
+            HorizontalAlignment="Left"
+            Click="BtnClear_Click"/>
+
+        <!-- "확인" right-aligned under the TextBoxes -->
+        <Button Grid.Row="2"
+            Grid.Column="1"
+            x:Name="BtnOK"
+            Content="확인"
+            Width="100"
+            Height="50"
+            Margin="0,10,0,0"
+            HorizontalAlignment="Right"
+            Click="BtnOK_Click"
+                FontSize="25"
+            IsDefault="True"/>
+    </Grid>
+</Window>
